@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Submit a report — FixMyCity{% endblock %}
+{% block content %}
+<h1>Submit a report</h1>
+<p class="muted">Takes about three minutes. Fields marked with * are required.</p>
+
+<form method="post" class="stacked-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label>Category * {{ form.category }}</label>
+  <label>Description * {{ form.description }}</label>
+  <label>Location * {{ form.location }}</label>
+  <label>Ward number (optional) {{ form.ward_number }}</label>
+  <button type="submit" class="btn primary">Submit</button>
+</form>
+{% endblock %}

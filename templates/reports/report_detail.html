@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ report.reference_number }} — FixMyCity{% endblock %}
+{% block content %}
+<article class="report-detail">
+  <p class="muted"><a href="{% url 'reports:feed' %}">← Back to feed</a></p>
+  <h1>{{ report.reference_number }}</h1>
+  <p class="pill">{{ report.get_category_display }} · {{ report.get_status_display }}</p>
+
+  <section class="progress" aria-label="Progress">
+    <div class="progress-bar">
+      {% with i=report.status_index %}
+        <span class="step {% if i >= 0 %}done{% endif %}">Logged</span>
+        <span class="step {% if i >= 1 %}done{% endif %}">In progress</span>
+        <span class="step {% if i >= 2 %}done{% endif %}">Resolved</span>
+      {% endwith %}
+    </div>
+  </section>
+
+  <section class="timeline" aria-label="Timeline">
+    <h2>Timeline</h2>
+    <ul>
+      <li><strong>Submitted</strong> — {{ report.created_at }}</li>
+      <li><strong>Last updated</strong> — {{ report.updated_at }}</li>
+    </ul>
+  </section>
+
+  <p>{{ report.description }}</p>
+  <p><strong>Location:</strong> {{ report.location }}{% if report.ward_number %} · Ward {{ report.ward_number }}{% endif %}</p>
+  <p><strong>Upvotes:</strong> {{ report.upvotes }}</p>
+
+  <form method="post" action="{% url 'reports:upvote' report.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <button type="submit" class="btn primary">Upvote this issue</button>
+  </form>
+</article>
+{% endblock %}

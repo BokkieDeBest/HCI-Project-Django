@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Confirmed — FixMyCity{% endblock %}
+{% block content %}
+<section class="confirm">
+  <h1>Report received</h1>
+  <p>Your reference number is:</p>
+  <p class="ref">{{ report.reference_number }}</p>
+  <p class="muted">Save this reference for follow-up with your ward or municipality.</p>
+  <div class="actions">
+    <a class="btn primary" href="{% url 'dashboard' %}">Go to dashboard</a>
+    <a class="btn" href="{% url 'reports:feed' %}">View community feed</a>
+  </div>
+</section>
+{% endblock %}

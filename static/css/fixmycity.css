@@ -1,0 +1,200 @@
+:root {
+  --bg: #f6f7f4;
+  --text: #1a1f16;
+  --muted: #5c6658;
+  --accent: #1b6e5c;
+  --accent-dark: #14564a;
+  --card: #fff;
+  --border: #d8dfd4;
+  --danger: #a63d3d;
+  font-family: system-ui, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav a { text-decoration: none; font-size: 0.95rem; }
+
+.inline-logout {
+  display: inline;
+  margin: 0;
+}
+.linkish {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.messages {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: #fff8e6;
+}
+.messages .error { color: var(--danger); }
+
+.hero h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+.btn.primary:hover { filter: brightness(0.95); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+
+.muted { color: var(--muted); font-size: 0.95rem; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+.stat .num { display: block; font-size: 1.4rem; font-weight: 700; }
+.stat .lbl { font-size: 0.8rem; color: var(--muted); }
+
+.report-list, .feed { list-style: none; padding: 0; margin: 0; }
+.feed-item, .report-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+.feed-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; }
+
+.pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e8f0eb;
+  color: var(--accent-dark);
+}
+
+.feed-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.9rem; margin: 0.5rem 0; }
+
+.progress-bar {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.progress-bar .step {
+  flex: 1;
+  min-width: 5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 0.4rem;
+  border-radius: 0.25rem;
+  background: #e9ece9;
+  color: var(--muted);
+}
+.progress-bar .step.done {
+  background: var(--accent);
+  color: #fff;
+}
+
+.stacked-form label { display: block; margin-top: 0.75rem; font-weight: 600; font-size: 0.9rem; }
+.stacked-form input, .stacked-form select, .stacked-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  font: inherit;
+}
+.stacked-form button { margin-top: 1rem; }
+
+.confirm .ref {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.pager { margin-top: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+@media (min-width: 48rem) {
+  .main { max-width: 52rem; }
+  .hero h1 { font-size: 2rem; }
+}

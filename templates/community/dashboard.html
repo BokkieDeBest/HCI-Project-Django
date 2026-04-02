@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FixMyCity{% endblock %}
+{% block content %}
+<h1>Your dashboard</h1>
+<p class="muted">Quick stats for your submitted reports.</p>
+
+<section class="stats">
+  <div class="stat"><span class="num">{{ total }}</span><span class="lbl">Total</span></div>
+  <div class="stat"><span class="num">{{ logged }}</span><span class="lbl">Logged</span></div>
+  <div class="stat"><span class="num">{{ in_progress }}</span><span class="lbl">In progress</span></div>
+  <div class="stat"><span class="num">{{ resolved }}</span><span class="lbl">Resolved</span></div>
+</section>
+
+<p><a class="btn primary" href="{% url 'reports:submit' %}">Submit a new report</a></p>
+
+<h2>Your reports</h2>
+{% if reports %}
+  <ul class="report-list">
+    {% for r in reports %}
+      <li>
+        <a href="{% url 'reports:detail' r.pk %}">{{ r.reference_number }}</a>
+        — {{ r.get_category_display }} — <strong>{{ r.get_status_display }}</strong>
+        <span class="muted">{{ r.location }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">You have not submitted any reports yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Community feed — FixMyCity{% endblock %}
+{% block content %}
+<h1>Community feed</h1>
+<p class="muted">Public reports from residents. Upvote issues you want prioritised.</p>
+
+{% if reports %}
+  <ul class="feed">
+    {% for r in reports %}
+      <li class="feed-item">
+        <div class="feed-head">
+          <a href="{% url 'reports:detail' r.pk %}"><strong>{{ r.reference_number }}</strong></a>
+          <span class="pill">{{ r.get_category_display }}</span>
+        </div>
+        <p>{{ r.description|truncatechars:180 }}</p>
+        <div class="feed-meta">
+          <span class="muted">{{ r.location }}</span>
+          <span>{{ r.upvotes }} upvote{{ r.upvotes|pluralize }}</span>
+        </div>
+        <form method="post" action="{% url 'reports:upvote' r.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="btn small">Upvote</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <nav class="pager">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <p class="muted">No reports yet. Be the first to <a href="{% url 'reports:submit' %}">submit one</a>.</p>
+{% endif %}
+{% endblock %}
